@@ -49,7 +49,7 @@ AI generated. Vs 2022.
 
 --------------------------------------------
 
-Что бы не кешировались 404 изображения, в File Transformation (index.html, searchstring - "</body>"):
+Что бы не кешировались 404 изображения, в File Transformation (index.html, searchstring - ```"</body>"```):
 
 ```javascript
 <script>(function(){const t=Date.now();function f(u){if(!u||typeof u!=='string'||u.includes('_jb='))return u;if(!u.includes('/Items/')&&!u.includes('/Users/')&&!u.includes('/Branding/'))return u;return u+(u.includes('?')?'&':'?')+'_jb='+t}function p(el){if(!el||el.nodeType!==1)return;if(el.hasAttribute('data-src'))el.setAttribute('data-src',f(el.getAttribute('data-src')));if(el.style&&el.style.backgroundImage&&el.style.backgroundImage.includes('url(')){el.style.backgroundImage=el.style.backgroundImage.replace(/url\((['"]?)(.*?)\1\)/g,(m,q,u)=>'url('+q+f(u)+q+')')}if(el.tagName==='IMG'&&el.src)el.src=f(el.src)}document.querySelectorAll('[data-src], [style*="background-image"], img').forEach(p);const o=new MutationObserver(ms=>{for(const m of ms){for(const n of m.addedNodes){if(n.nodeType===1){p(n);if(n.querySelectorAll)n.querySelectorAll('[data-src], [style*="background-image"], img').forEach(p)}}}});if(document.body)o.observe(document.body,{childList:true,subtree:true});else document.addEventListener('DOMContentLoaded',()=>o.observe(document.body,{childList:true,subtree:true}));})();</script></body>
