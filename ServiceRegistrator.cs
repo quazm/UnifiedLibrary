@@ -19,6 +19,7 @@ public class ServiceRegistrator : IPluginServiceRegistrator
         IServerApplicationHost applicationHost)
     {
         serviceCollection.AddScoped<UnifiedLibraryQueryService>();
+        serviceCollection.AddHostedService<FileTransformationStartupService>();
 
         // Если после исправления этой ошибки ваш контроллер не появится в API/Swagger,
         // раскомментируйте строки ниже:

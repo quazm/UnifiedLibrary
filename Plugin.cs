@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using Jellyfin.Plugin.UnifiedLibrary.Configuration;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Common.Plugins;
@@ -15,6 +16,20 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
         : base(applicationPaths, xmlSerializer)
     {
         Instance = this;
+
+        // Если файл конфигурации ещё не создан на диске — генерируем его принудительно
+        if (!File.Exists(ConfigurationFilePath))
+        {
+            if (Configuration.IncludedLibraryIds.Length == 0)
+            {
+                Configuration.IncludedLibraryIds =
+                [
+                    "00000000000000000000000000000000"
+                ];
+            }
+
+            SaveConfiguration();
+        }
     }
 
     public static Plugin? Instance { get; private set; }

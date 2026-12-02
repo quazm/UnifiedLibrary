@@ -2,26 +2,66 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Загрузка...</title>
+    <title>Все фильмы</title>
 </head>
 <body>
-    <div id="loader" style="text-align:center;padding:3em;color:#999;">Загрузка страницы...</div>
-    <script>
-        (function () {
-            fetch('/Plugin/UnifiedLibrary/Page')
-                .then(function (r) {
-                    if (!r.ok) throw new Error('HTTP ' + r.status);
-                    return r.text();
-                })
-                .then(function (html) {
-                    document.open();
-                    document.write(html);
-                    document.close();
-                })
-                .catch(function (e) {
-                    document.getElementById('loader').innerHTML = 'Ошибка загрузки: ' + e.message;
-                });
-        })();
-    </script>
+    <div id="UnifiedLibraryHostPage" data-role="page" class="page libraryPage" data-require="emby-input,emby-button">
+        <div id="ulExternalMount">
+            <div style="text-align:center;padding:3em;color:#999;">Загрузка страницы...</div>
+        </div>
+
+        <script>
+            (function () {
+            'use strict';
+
+            var hostPage = document.getElementById('UnifiedLibraryHostPage');
+            var mount = document.getElementById('ulExternalMount');
+            var isLoaded = false;
+
+            function loadExternalPage() {
+            if (isLoaded) return;
+
+            fetch('/Plugin/UnifiedLibrary/Page?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+            })
+            .then(function (html) {
+            var parser = new DOMParser();
+            var doc = parser.parseFromString(html, 'text/html');
+            var externalRoot = doc.getElementById('UnifiedLibraryPage') || doc.body;
+
+            mount.innerHTML = '';
+            var styles = doc.querySelectorAll('style');
+            for (var i = 0; i < styles.length; i++) {
+            mount.appendChild(styles[i].cloneNode(true));
+            }
+
+            var pageContainer = externalRoot.querySelector('.pageContainer');
+            if (pageContainer) {
+            mount.appendChild(pageContainer.cloneNode(true));
+            } else {
+            mount.innerHTML += externalRoot.innerHTML;
+            }
+
+            var scripts = doc.querySelectorAll('script');
+            for (var s = 0; s < scripts.length; s++) {
+            var newScript = document.createElement('script');
+            newScript.textContent = scripts[s].textContent;
+            mount.appendChild(newScript);
+            }
+
+            isLoaded = true;
+            })
+            .catch(function (e) {
+            mount.innerHTML = '<div style="text-align:center;padding:3em;color:#f66;">Ошибка загрузки интерфейса: ' + e.message + '</div>';
+            });
+            }
+
+            hostPage.addEventListener('viewshow', loadExternalPage);
+            loadExternalPage();
+            })();
+        </script>
+    </div>
 </body>
 </html>

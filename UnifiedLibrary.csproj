@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net9.0</TargetFramework>
+		<TargetFramework>net10.0</TargetFramework>
 		<RootNamespace>Jellyfin.Plugin.UnifiedLibrary</RootNamespace>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<Nullable>enable</Nullable>
@@ -9,18 +9,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Jellyfin.Controller" Version="10.11.*">
-			<ExcludeAssets>runtime</ExcludeAssets>
-		</PackageReference>
-		<PackageReference Include="Jellyfin.Model" Version="10.11.*">
-			<ExcludeAssets>runtime</ExcludeAssets>
-		</PackageReference>
-	</ItemGroup>
-
-	<ItemGroup>
 		<None Remove="Configuration\configPage.html" />
+		<None Remove="Web\navInjection.js" />
 		<None Remove="Web\unifiedPage.html" />
 		<EmbeddedResource Include="Configuration\configPage.html" />
+		<EmbeddedResource Include="Web\navInjection.js" />
 		<EmbeddedResource Include="Web\unifiedPage.html" />
 	</ItemGroup>
 
@@ -30,6 +23,14 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<Link>unifiedPage.external.html</Link>
 		</None>
+	    <None Include="Web\unifiedPage.external_old.html">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<Link>unifiedPage.external_old.html</Link>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+	  <PackageReference Include="Jellyfin.Controller" Version="12.4.0" />
+	  <PackageReference Include="Jellyfin.Model" Version="12.4.0" />
 	</ItemGroup>
 
 </Project>
