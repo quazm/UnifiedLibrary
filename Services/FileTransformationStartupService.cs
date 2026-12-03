@@ -46,7 +46,7 @@ public class FileTransformationStartupService : IHostedService
             var json = $$"""
             {
               "id": "AB354BE7-B44D-4C55-A548-E820558F19DA",
-              "fileNamePattern": "(^|/)index\\.html$",
+              "fileNamePattern": "index.html",
               "callbackAssembly": "{{typeof(FileTransformationStartupService).Assembly.FullName}}",
               "callbackClass": "{{typeof(FileTransformationStartupService).FullName}}",
               "callbackMethod": "{{nameof(TransformIndexHtml)}}"
